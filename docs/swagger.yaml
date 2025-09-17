@@ -1,0 +1,863 @@
+basePath: /api/v1/
+definitions:
+  auth.AuthResponse:
+    properties:
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/auth.UserResponse'
+    type: object
+  auth.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  auth.RegisterRequest:
+    properties:
+      email:
+        type: string
+      full_name:
+        maxLength: 100
+        type: string
+      password:
+        minLength: 6
+        type: string
+      username:
+        maxLength: 50
+        minLength: 3
+        type: string
+    required:
+    - email
+    - password
+    - username
+    type: object
+  auth.UserResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      full_name:
+        type: string
+      id:
+        type: string
+      role:
+        $ref: '#/definitions/entity.UserRole'
+      updated_at:
+        type: string
+      username:
+        type: string
+    type: object
+  dto.CategoryResponse:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      slug:
+        type: string
+    type: object
+  dto.CreateEventRequest:
+    properties:
+      dwell_ms:
+        type: integer
+      event_id:
+        type: string
+      query:
+        type: string
+      session_id:
+        type: string
+      timestamp:
+        type: string
+      type:
+        $ref: '#/definitions/entity.EventType'
+      user_id:
+        type: string
+      video_id:
+        type: string
+    type: object
+  dto.CreateEventResponse:
+    properties:
+      event_id:
+        type: string
+      message:
+        type: string
+      skipped:
+        type: boolean
+      success:
+        type: boolean
+    type: object
+  dto.EventResponse:
+    properties:
+      created_at:
+        type: string
+      dwell_ms:
+        type: integer
+      event_id:
+        type: string
+      query:
+        type: string
+      session_id:
+        type: string
+      type:
+        $ref: '#/definitions/entity.EventType'
+      user_id:
+        type: string
+      video_id:
+        type: string
+    type: object
+  dto.FeedResponse:
+    properties:
+      feed_type:
+        type: string
+      has_next:
+        type: boolean
+      total:
+        type: integer
+      videos:
+        items:
+          $ref: '#/definitions/dto.VideoResponse'
+        type: array
+    type: object
+  dto.OverallStatsDetailResponse:
+    properties:
+      avg_watch_time_ms:
+        type: number
+      events_count:
+        type: integer
+      top_event_type:
+        type: string
+      total_users:
+        type: integer
+      total_videos:
+        type: integer
+      total_views:
+        type: integer
+    type: object
+  dto.OverviewStatsResponse:
+    properties:
+      overall:
+        $ref: '#/definitions/dto.OverallStatsDetailResponse'
+      top_searches:
+        items:
+          $ref: '#/definitions/dto.SearchRankingResponse'
+        type: array
+      top_videos:
+        items:
+          $ref: '#/definitions/dto.VideoRankingResponse'
+        type: array
+      total_users:
+        type: integer
+      total_videos:
+        type: integer
+    type: object
+  dto.SearchRankingResponse:
+    properties:
+      query:
+        type: string
+      rank:
+        type: integer
+      search_count:
+        type: integer
+    type: object
+  dto.SearchResponse:
+    properties:
+      has_next:
+        type: boolean
+      has_previous:
+        type: boolean
+      limit:
+        type: integer
+      offset:
+        type: integer
+      query:
+        type: string
+      total:
+        type: integer
+      videos:
+        items:
+          $ref: '#/definitions/dto.VideoResponse'
+        type: array
+    type: object
+  dto.SessionActivityResponse:
+    properties:
+      events:
+        items:
+          $ref: '#/definitions/dto.EventResponse'
+        type: array
+      session_id:
+        type: string
+      total:
+        type: integer
+    type: object
+  dto.UploaderResponse:
+    properties:
+      full_name:
+        type: string
+      id:
+        type: string
+      username:
+        type: string
+    type: object
+  dto.UserHistoryResponse:
+    properties:
+      days:
+        type: integer
+      events:
+        items:
+          $ref: '#/definitions/dto.EventResponse'
+        type: array
+      total:
+        type: integer
+      user_id:
+        type: string
+    type: object
+  dto.VideoDetailResponse:
+    properties:
+      category:
+        $ref: '#/definitions/dto.CategoryResponse'
+      description:
+        type: string
+      duration:
+        type: integer
+      id:
+        type: string
+      language:
+        type: string
+      stats:
+        $ref: '#/definitions/dto.VideoStatsResponse'
+      tags:
+        items:
+          type: string
+        type: array
+      thumbnail_url:
+        type: string
+      title:
+        type: string
+      uploader:
+        $ref: '#/definitions/dto.UploaderResponse'
+      video_url:
+        type: string
+    type: object
+  dto.VideoRankingResponse:
+    properties:
+      like_count:
+        type: integer
+      rank:
+        type: integer
+      share_count:
+        type: integer
+      video_id:
+        type: string
+      view_count:
+        type: integer
+    type: object
+  dto.VideoResponse:
+    properties:
+      category:
+        $ref: '#/definitions/dto.CategoryResponse'
+      category_id:
+        type: string
+      comment_count:
+        type: integer
+      created_at:
+        type: string
+      description:
+        type: string
+      duration:
+        type: integer
+      id:
+        type: string
+      language:
+        type: string
+      like_count:
+        type: integer
+      published_at:
+        type: string
+      stats:
+        $ref: '#/definitions/dto.VideoStatsResponse'
+      tags:
+        items:
+          type: string
+        type: array
+      thumbnail_url:
+        type: string
+      title:
+        type: string
+      uploader:
+        $ref: '#/definitions/dto.UploaderResponse'
+      uploader_id:
+        type: string
+      view_count:
+        type: integer
+    type: object
+  dto.VideoStatsResponse:
+    properties:
+      avg_watch_time:
+        type: integer
+      click_through_rate:
+        type: number
+      comment_count:
+        type: integer
+      dislike_count:
+        type: integer
+      like_count:
+        type: integer
+      share_count:
+        type: integer
+      view_count:
+        type: integer
+    type: object
+  entity.EventType:
+    enum:
+    - view_start
+    - view_complete
+    - view_progress
+    - like
+    - dislike
+    - share
+    - comment
+    - search_query
+    - click_result
+    - subscribe
+    - unsubscribe
+    - playlist_add
+    type: string
+    x-enum-varnames:
+    - EventTypeViewStart
+    - EventTypeViewComplete
+    - EventTypeViewProgress
+    - EventTypeLike
+    - EventTypeDislike
+    - EventTypeShare
+    - EventTypeComment
+    - EventTypeSearchQuery
+    - EventTypeClickResult
+    - EventTypeSubscribe
+    - EventTypeUnsubscribe
+    - EventTypePlaylistAdd
+  entity.UserRole:
+    enum:
+    - user
+    - admin
+    - moderator
+    type: string
+    x-enum-varnames:
+    - UserRoleUser
+    - UserRoleAdmin
+    - UserRoleModerator
+  recommendation.CategoryResponse:
+    properties:
+      description:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  recommendation.RecommendationsResponse:
+    properties:
+      has_next:
+        type: boolean
+      has_previous:
+        type: boolean
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+      videos:
+        items:
+          $ref: '#/definitions/recommendation.VideoResponse'
+        type: array
+    type: object
+  recommendation.UploaderResponse:
+    properties:
+      full_name:
+        type: string
+      id:
+        type: string
+      username:
+        type: string
+    type: object
+  recommendation.VideoResponse:
+    properties:
+      category:
+        $ref: '#/definitions/recommendation.CategoryResponse'
+      category_id:
+        type: integer
+      comment_count:
+        type: integer
+      created_at:
+        type: string
+      description:
+        type: string
+      duration:
+        type: integer
+      id:
+        type: string
+      language:
+        type: string
+      like_count:
+        type: integer
+      published_at:
+        type: string
+      stats:
+        $ref: '#/definitions/recommendation.VideoStatsResponse'
+      tags:
+        items:
+          type: string
+        type: array
+      thumbnail_url:
+        type: string
+      title:
+        type: string
+      uploader:
+        $ref: '#/definitions/recommendation.UploaderResponse'
+      uploader_id:
+        type: string
+      view_count:
+        type: integer
+    type: object
+  recommendation.VideoStatsResponse:
+    properties:
+      avg_watch_time:
+        type: integer
+      click_through_rate:
+        type: number
+      comment_count:
+        type: integer
+      dislike_count:
+        type: integer
+      like_count:
+        type: integer
+      share_count:
+        type: integer
+      view_count:
+        type: integer
+    type: object
+  response.ErrorResponse:
+    properties:
+      code:
+        type: string
+      detail:
+        type: string
+      meta: {}
+      status:
+        type: integer
+    type: object
+  response.Pagination:
+    properties:
+      limit:
+        type: integer
+      offset:
+        type: integer
+      total:
+        type: integer
+    type: object
+  response.Response:
+    properties:
+      data: {}
+      errors:
+        items:
+          $ref: '#/definitions/response.ErrorResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/response.Pagination'
+    type: object
+info:
+  contact: {}
+  title: Clip Search
+  version: 1.0.0
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user and return token
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Login user
+      tags:
+      - auth
+  /auth/profile:
+    get:
+      description: Get current user profile information
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/auth.UserResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - Bearer: []
+      summary: Get user profile
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account
+      parameters:
+      - description: Registration data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/auth.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/auth.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Register a new user
+      tags:
+      - auth
+  /events:
+    post:
+      consumes:
+      - application/json
+      description: Record a single user event
+      parameters:
+      - description: Event creation data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateEventRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.CreateEventResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Create a single event
+      tags:
+      - events
+  /events/sessions/{sessionId}/activity:
+    get:
+      description: Retrieve all events for a given session ID
+      parameters:
+      - description: Session ID (UUID)
+        in: path
+        name: sessionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.SessionActivityResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Get session activity
+      tags:
+      - events
+  /events/users/{user_id}/history:
+    get:
+      description: Retrieve a user's event history for a specified number of days
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: Number of days to retrieve history for (default 30)
+        in: query
+        minimum: 1
+        name: days
+        type: integer
+      - description: Number of events to return (default 100)
+        in: query
+        maximum: 1000
+        minimum: 1
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UserHistoryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Get user event history
+      tags:
+      - events
+  /recommendations:
+    get:
+      description: Retrieve personalized or cold-start video recommendations
+      parameters:
+      - description: User ID for personalized recommendations (UUID)
+        in: query
+        name: user_id
+        type: string
+      - description: Session ID for cold-start recommendations
+        in: query
+        name: session_id
+        type: string
+      - description: Number of recommendations to return (default 20)
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - description: Offset for pagination (default 0)
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Recommendations with pagination info
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/recommendation.RecommendationsResponse'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Get video recommendations
+      tags:
+      - recommendations
+  /search:
+    get:
+      description: Search for videos based on a query string
+      parameters:
+      - description: Search query string
+        in: query
+        name: query
+        required: true
+        type: string
+      - description: Number of search results to return (default 20)
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - description: Offset for pagination (default 0)
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.SearchResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Search for videos
+      tags:
+      - search
+  /stats/overview:
+    get:
+      description: Retrieve overview statistics for a given time range
+      parameters:
+      - description: Start date for the statistics (RFC3339 format)
+        in: query
+        name: from
+        type: string
+      - description: End date for the statistics (RFC3339 format)
+        in: query
+        name: to
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.OverviewStatsResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - Bearer: []
+      summary: Get overall analytics statistics
+      tags:
+      - analytics
+  /videos/{id}:
+    get:
+      description: Retrieve video details by its ID
+      parameters:
+      - description: Video ID (UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VideoDetailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Get video by ID
+      tags:
+      - videos
+  /videos/feed:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a feed of videos based on type, limit, and offset
+      parameters:
+      - default: popular
+        description: Feed type (popular, commented, random)
+        enum:
+        - popular
+        - commented
+        - random
+        in: query
+        name: type
+        type: string
+      - default: 20
+        description: Number of videos to return (1-100)
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - default: 0
+        description: Offset for pagination
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.FeedResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Get video feed
+      tags:
+      - videos
+securityDefinitions:
+  Bearer:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
